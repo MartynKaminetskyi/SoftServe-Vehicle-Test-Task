@@ -1,0 +1,9 @@
+.row {
+  border-bottom: 1px solid #f1f5f9;
+  color: #111827;
+}
+
+.row td {
+  padding: 12px 10px;
+  overflow-wrap: anywhere;
+}
