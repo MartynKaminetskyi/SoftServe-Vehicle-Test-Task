@@ -1,7 +1,9 @@
+import { VehicleContainer } from './components/VehicleContainer/VehicleContainer';
+
 function App() {
   return (
     <main>
-      <h1>Vehicle List</h1>
+      <VehicleContainer />
     </main>
   );
 }
