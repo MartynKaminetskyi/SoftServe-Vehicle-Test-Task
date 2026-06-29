@@ -1,2 +1,10 @@
 # SoftServe-Vehicle-Test-Task
-Vehicle Task for SoftServe
+
+Vehicle list application built with React, TypeScript, and Vite.
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
