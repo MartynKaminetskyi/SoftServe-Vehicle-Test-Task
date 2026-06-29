@@ -3,6 +3,7 @@ import type { KeyboardEventHandler } from 'react';
 import { EditIcon } from '../icons/EditIcon';
 import type { Vehicle } from '../../types/vehicle';
 import { formatField } from '../../utils/formatter';
+import { parsePriceInput } from '../../utils/priceValidation';
 import styles from './VehicleTableRow.module.css';
 
 interface VehicleTableRowProps {
@@ -10,25 +11,6 @@ interface VehicleTableRowProps {
   onPriceUpdate: (id: number, price: number | null) => Promise<void>;
   isSaving: boolean;
 }
-
-type ParseResult = { status: boolean; value?: number | null; error?: string };
-
-const parsePriceInput = (value: string): ParseResult => {
-  const trimmedValue = value.trim();
-
-  if (trimmedValue.length === 0) {
-    return { status: true, value: null };
-  }
-
-  const parsedPrice = Number(trimmedValue);
-  const isValidPrice = Number.isFinite(parsedPrice) && parsedPrice >= 0;
-
-  if (!isValidPrice) {
-    return { status: false, error: 'Enter a valid non-negative number.' };
-  }
-
-  return { status: true, value: parsedPrice };
-};
 
 export const VehicleTableRow = ({
   vehicle,
@@ -54,7 +36,7 @@ export const VehicleTableRow = ({
   const handleEditSave = async () => {
     const parseResult = parsePriceInput(priceInput);
 
-    if (!parseResult.status) {
+    if (!parseResult.ok) {
       setInputError(parseResult.error);
       return;
     }
@@ -88,7 +70,9 @@ export const VehicleTableRow = ({
       <td className={styles.priceCell}>
         {!isEditingPrice ? (
           <div className={styles.priceView}>
-            <span className={styles.priceValue}>
+            <span
+              className={`${styles.priceValue} ${isSaving ? styles.savingValue : ''}`.trim()}
+            >
               {isSaving ? 'Saving...' : formatField(vehicle.price)}
             </span>
             <button

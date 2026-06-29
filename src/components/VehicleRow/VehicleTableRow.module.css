@@ -23,6 +23,11 @@
   overflow-wrap: anywhere;
 }
 
+.savingValue {
+  color: #6b7280;
+  font-style: italic;
+}
+
 .editButton {
   width: 28px;
   height: 28px;
@@ -40,6 +45,13 @@
 .editButton:hover:not(:disabled) {
   color: #2563eb;
   border-color: #93c5fd;
+}
+
+.editButton:focus-visible,
+.saveButton:focus-visible,
+.cancelButton:focus-visible {
+  outline: 2px solid #bfdbfe;
+  outline-offset: 1px;
 }
 
 .editButton:disabled,
