@@ -7,3 +7,90 @@
   padding: 12px 10px;
   overflow-wrap: anywhere;
 }
+
+.priceCell {
+  min-width: 220px;
+}
+
+.priceView {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.priceValue {
+  overflow-wrap: anywhere;
+}
+
+.editButton {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #374151;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.editButton:hover:not(:disabled) {
+  color: #2563eb;
+  border-color: #93c5fd;
+}
+
+.editButton:disabled,
+.saveButton:disabled,
+.cancelButton:disabled,
+.priceInput:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.priceInput {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.priceInput:focus {
+  outline: 2px solid #bfdbfe;
+  outline-offset: 1px;
+}
+
+.editorActions {
+  display: flex;
+  gap: 8px;
+}
+
+.saveButton,
+.cancelButton {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 6px 10px;
+  background-color: #fff;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.saveButton {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.validationMessage {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #dc2626;
+}

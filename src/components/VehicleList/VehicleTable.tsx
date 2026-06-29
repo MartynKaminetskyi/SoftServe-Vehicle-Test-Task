@@ -8,9 +8,15 @@ import styles from './VehicleTable.module.css';
 
 interface VehicleTableProps {
   vehicles: Vehicle[];
+  onPriceUpdate: (id: number, price: number | null) => Promise<void>;
+  savingVehicleIds: number[];
 }
 
-export const VehicleTable = ({ vehicles }: VehicleTableProps) => {
+export const VehicleTable = ({
+  vehicles,
+  onPriceUpdate,
+  savingVehicleIds,
+}: VehicleTableProps) => {
   const [filterQuery, setFilterQuery] = useState('');
   const debouncedFilterQuery = useDebounce(filterQuery, 300);
 
@@ -46,7 +52,12 @@ export const VehicleTable = ({ vehicles }: VehicleTableProps) => {
             </tr>
           ) : (
             filteredVehicles.map((vehicle) => (
-              <VehicleTableRow key={vehicle.id} vehicle={vehicle} />
+              <VehicleTableRow
+                key={vehicle.id}
+                vehicle={vehicle}
+                onPriceUpdate={onPriceUpdate}
+                isSaving={savingVehicleIds.includes(vehicle.id)}
+              />
             ))
           )}
         </tbody>

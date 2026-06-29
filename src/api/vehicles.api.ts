@@ -24,3 +24,24 @@ export const fetchVehicles = async (): Promise<Vehicle[]> => {
   await delay(API_DELAY_MS);
   return rawVehiclesStore.map(mapVehicleDtoToEntity);
 };
+
+export const updateVehiclePrice = async (
+  id: number,
+  price: number | null,
+): Promise<Vehicle> => {
+  const vehicleIndex = rawVehiclesStore.findIndex(
+    (vehicle) => vehicle.id === id,
+  );
+
+  if (vehicleIndex === -1) {
+    throw new Error('Vehicle not found.');
+  }
+
+  rawVehiclesStore[vehicleIndex] = {
+    ...rawVehiclesStore[vehicleIndex],
+    price,
+  };
+
+  await delay(API_DELAY_MS);
+  return mapVehicleDtoToEntity(rawVehiclesStore[vehicleIndex]);
+};
