@@ -12,12 +12,18 @@ export const filterVehicles = (
   }
 
   return vehicles.filter((vehicle) => {
-    const searchableString = [
+    const formattedFields = [
       formatField(vehicle.make),
       formatField(vehicle.model),
       formatField(vehicle.year),
       formatField(vehicle.price),
-    ]
+    ];
+
+    const rawNumericFields = [vehicle.year, vehicle.price]
+      .filter((value): value is number => value !== null)
+      .map((value) => value.toString());
+
+    const searchableString = [...formattedFields, ...rawNumericFields]
       .map((field) => (field === dash ? '' : field))
       .join(' ')
       .toLowerCase();
